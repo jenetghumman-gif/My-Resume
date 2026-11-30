@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator Match Studio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #fff7f8;
+      --bg2: #fff1f3;
+      --card: rgba(255,255,255,0.82);
+      --card-strong: rgba(255,255,255,0.96);
+      --border: rgba(190, 24, 93, 0.15);
+      --border-strong: rgba(190, 24, 93, 0.28);
+      --accent: #e11d48;
+      --accent-dark: #be123c;
+      --pink: #ec4899;
+      --rose: #fb7185;
+      --soft: rgba(225, 29, 72, 0.08);
+      --soft2: rgba(236, 72, 153, 0.10);
+      --green: #16a34a;
+      --amber: #d97706;
+      --text: #2a0f18;
+      --muted: rgba(42, 15, 24, 0.62);
+      --dim: rgba(42, 15, 24, 0.38);
+      --shadow: 0 28px 90px rgba(190, 18, 60, 0.13);
+      --radius: 24px;
+      --radius-sm: 15px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(236,72,153,0.20), transparent 30%),
+        radial-gradient(circle at 90% 10%, rgba(225,29,72,0.16), transparent 30%),
+        radial-gradient(circle at 50% 100%, rgba(251,113,133,0.15), transparent 36%),
+        linear-gradient(135deg, var(--bg), var(--bg2));
+      overflow-x: hidden;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.28;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 2rem 1.1rem 4rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 1rem;
+      align-items: stretch;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+
+    .hero-main, .hero-side, .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(20px);
+      border-radius: var(--radius);
+    }
+
+    .hero-main {
+      padding: clamp(1.35rem, 4vw, 2.3rem);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-main::after {
+      content: '';
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(225,29,72,0.16), rgba(236,72,153,0.10));
+      right: -80px;
+      top: -90px;
+      filter: blur(4px);
+    }
+
+    .eyebrow {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 13px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 28px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--pink));
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(38px, 6vw, 72px);
+      font-weight: 400;
+      letter-spacing: -0.045em;
+      line-height: 0.95;
+      margin-bottom: 1rem;
+    }
+
+    h1 em {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .hero-main p {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      color: var(--muted);
+      line-height: 1.72;
+      font-size: 15px;
+    }
+
+    .hero-side {
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .mini-line {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.62);
+      border: 1px solid rgba(190,24,93,0.10);
+    }
+
+    .mini-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), var(--pink));
+      box-shadow: 0 10px 28px rgba(225,29,72,0.20);
+    }
+
+    .mini-line strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 3px;
+      color: var(--text);
+    }
+
+    .mini-line span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      padding: 1.2rem;
+    }
+
+    .input-panel {
+      position: sticky;
+      top: 1rem;
+    }
+
+    @media (max-width: 980px) {
+      .input-panel { position: static; }
+    }
+
+    .step-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .step-title h2 {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 900;
+      color: var(--accent-dark);
+    }
+
+    .step-title span {
+      font-size: 12px;
+      color: var(--dim);
+      font-weight: 700;
+    }
+
+    .field { margin-bottom: 1rem; }
+
+    .label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      font-size: 11px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      font-weight: 900;
+      color: var(--dim);
+    }
+
+    .label small {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--dim);
+    }
+
+    textarea, input, select {
+      width: 100%;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: rgba(255,255,255,0.74);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+    }
+
+    textarea {
+      min-height: 132px;
+      resize: vertical;
+      padding: 13px 14px;
+      font-size: 13.5px;
+      line-height: 1.62;
+    }
+
+    input, select {
+      padding: 11px 13px;
+      font-size: 13px;
+    }
+
+    textarea:focus, input:focus, select:focus {
+      border-color: rgba(225,29,72,0.45);
+      box-shadow: 0 0 0 4px rgba(225,29,72,0.08);
+      background: white;
+    }
+
+    textarea::placeholder, input::placeholder { color: rgba(42,15,24,0.34); }
+
+    .upload-box {
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: rgba(255,255,255,0.62);
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .upload-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    @media (max-width: 560px) {
+      .upload-row { grid-template-columns: 1fr; }
+    }
+
+    .upload-box p {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    input[type="file"] {
+      padding: 9px;
+      background: white;
+      cursor: pointer;
+    }
+
+    .file-status {
+      margin-top: 9px;
+      font-size: 12px;
+      color: var(--accent-dark);
+      font-weight: 700;
+      display: none;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 1rem;
+    }
+
+    .btn-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: transform 0.16s, box-shadow 0.16s, opacity 0.16s, background 0.16s;
+    }
+
+    .primary-btn {
+      padding: 12px 23px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--pink));
+      color: white;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      box-shadow: 0 15px 36px rgba(225,29,72,0.24);
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 46px rgba(225,29,72,0.30);
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .ghost-btn {
+      padding: 11px 15px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid var(--border);
+      color: var(--accent-dark);
+      font-weight: 850;
+      font-size: 12px;
+    }
+
+    .ghost-btn:hover {
+      background: white;
+      transform: translateY(-1px);
+    }
+
+    .helper {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--dim);
+      line-height: 1.55;
+    }
+
+    .err {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      color: var(--accent-dark);
+      background: rgba(225,29,72,0.08);
+      border: 1px solid rgba(225,29,72,0.14);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .loading {
+      display: none;
+      align-items: center;
+      gap: 9px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(225,29,72,0.18);
+      border-top-color: var(--accent);
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .results {
+      display: none;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 780px) {
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 460px) {
+      .metrics { grid-template-columns: 1fr; }
+    }
+
+    .metric {
+      background: rgba(255,255,255,0.92);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1rem;
+      box-shadow: 0 14px 40px rgba(190,18,60,0.07);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .metric::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--pink));
+    }
+
+    .metric-label {
+      font-size: 10px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      font-weight: 900;
+      color: var(--dim);
+      margin-bottom: 8px;
+    }
+
+    .metric-value {
+      font-family: 'DM Serif Display', serif;
+      font-size: 31px;
+      line-height: 1;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    .metric-sub {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1rem;
+    }
+
+    .section-title h2 {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 900;
+      color: var(--accent-dark);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      background: white;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .criteria-box {
+      display: none;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      background: rgba(225,29,72,0.055);
+      border: 1px solid rgba(225,29,72,0.12);
+      border-radius: 16px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+    }
+
+    .creator-card {
+      padding: 1rem;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.96), rgba(255,244,247,0.82));
+      border: 1px solid rgba(190,24,93,0.14);
+      margin-bottom: 12px;
+    }
+
+    .creator-top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 13px;
+      align-items: start;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .creator-top { grid-template-columns: 1fr; }
+    }
+
+    .creator-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 25px;
+      line-height: 1.05;
+      margin-bottom: 4px;
+    }
+
+    .creator-meta {
+      color: var(--muted);
+      font-size: 12.7px;
+      line-height: 1.55;
+    }
+
+    .creator-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .stat-pill {
+      font-size: 11px;
+      font-weight: 850;
+      color: var(--accent-dark);
+      background: rgba(225,29,72,0.07);
+      border: 1px solid rgba(225,29,72,0.14);
+      border-radius: 999px;
+      padding: 5px 9px;
+    }
+
+    .score-badge {
+      min-width: 88px;
+      text-align: center;
+      border-radius: 17px;
+      padding: 10px 12px;
+      background: linear-gradient(135deg, var(--accent), var(--pink));
+      color: white;
+      box-shadow: 0 12px 30px rgba(225,29,72,0.22);
+    }
+
+    .score-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    .score-label {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.84;
+      margin-top: 2px;
+      font-weight: 900;
+    }
+
+    .bar {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(225,29,72,0.10);
+      overflow: hidden;
+      margin: 10px 0 12px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--pink));
+      width: 0%;
+      transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 10px 0;
+    }
+
+    .tag {
+      font-size: 11.5px;
+      border-radius: 999px;
+      padding: 5px 10px;
+      border: 1px solid;
+      font-weight: 800;
+    }
+
+    .tag-good {
+      background: rgba(236,72,153,0.09);
+      border-color: rgba(236,72,153,0.22);
+      color: #be185d;
+    }
+
+    .tag-gap {
+      background: rgba(245,158,11,0.09);
+      border-color: rgba(245,158,11,0.26);
+      color: #a16207;
+    }
+
+    .tag-neutral {
+      background: rgba(255,255,255,0.88);
+      border-color: var(--border);
+      color: var(--muted);
+    }
+
+    .reason, .recommendation {
+      font-size: 13px;
+      line-height: 1.65;
+      margin-top: 8px;
+    }
+
+    .reason { color: var(--muted); }
+
+    .recommendation {
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 15px;
+      background: rgba(225,29,72,0.055);
+      border: 1px solid rgba(225,29,72,0.10);
+    }
+
+    .export-box {
+      white-space: pre-wrap;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--muted);
+      background: rgba(255,247,248,0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+    }
+
+    .empty {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      padding: 1rem;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: rgba(255,255,255,0.62);
+    }
+
+    .copy-btn {
+      border-radius: 999px;
+      background: rgba(255,255,255,0.76);
+      border: 1px solid var(--border);
+      color: var(--accent-dark);
+      font-weight: 900;
+      font-size: 12px;
+      padding: 8px 12px;
+    }
+
+    .copy-btn:hover {
+      background: white;
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="grain"></div>
+
+  <main class="app">
+    <section class="hero">
+      <div class="hero-main">
+        <div class="eyebrow">Creator Match Studio</div>
+        <h1>Build the right <em>creator shortlist</em>.</h1>
+        <p>Upload or paste creator profiles, add a campaign brief, and generate a ranked shortlist based on niche, platform, audience, tone, brand safety, follower fit, and specific constraints such as “three creators over 100K followers.”</p>
+      </div>
+
+      <aside class="hero-side">
+        <div class="mini-line">
+          <div class="mini-icon">1</div>
+          <div><strong>Add creators</strong><span>Paste profiles or upload Excel/CSV data with names, descriptions, platforms, and follower counts.</span></div>
+        </div>
+        <div class="mini-line">
+          <div class="mini-icon">2</div>
+          <div><strong>Add campaign brief</strong><span>Describe the client, audience, creator style, platforms, and minimum follower needs.</span></div>
+        </div>
+        <div class="mini-line">
+          <div class="mini-icon">3</div>
+          <div><strong>Get ranked matches</strong><span>Review the top creators with scores, rationale, watchouts, and an exportable summary.</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="workspace">
+      <section class="panel input-panel">
+        <div class="step-title">
+          <h2>Campaign inputs</h2>
+          <span>No backend required</span>
+        </div>
+
+        <div class="field">
+          <div class="label">Campaign / project description <small>Include goals, audience, platforms, and constraints</small></div>
+          <textarea id="brief" placeholder="Example: We need 3 creators with over 100,000 followers for a beauty launch targeting Gen Z women in Canada. Prioritize TikTok and Instagram creators with skincare, makeup, lifestyle, authentic tone, and strong visual content. Avoid controversial creators."></textarea>
+        </div>
+
+        <div class="upload-box">
+          <div class="upload-row">
+            <p><strong>Upload creator data</strong><br>Accepts .xlsx, .xls, or .csv. Recommended columns: creator, handle, description, platform, followers, audience, location, niche, tone.</p>
+            <input id="fileInput" type="file" accept=".xlsx,.xls,.csv" />
+          </div>
+          <div id="fileStatus" class="file-status"></div>
+        </div>
+
+        <div class="field">
+          <div class="label">Or paste creator list <small>One creator per line also works</small></div>
+          <textarea id="creators" placeholder="Example:
+@glowbymaya — TikTok + Instagram. 180K followers. Canadian skincare and makeup creator, Gen Z audience, soft glam, product demos, authentic tone.
+
+@homewithsara — Instagram. Followers: 92,000. Home decor, apartment styling, DIY, cozy lifestyle, Toronto renter."></textarea>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <div class="label">Number of matches</div>
+            <select id="topN">
+              <option value="5">Top 5</option>
+              <option value="6">Top 6</option>
+              <option value="7">Top 7</option>
+              <option value="8">Top 8</option>
+              <option value="9">Top 9</option>
+              <option value="10">Top 10</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <div class="label">Priority</div>
+            <select id="priority">
+              <option value="balanced">Balanced fit</option>
+              <option value="niche">Niche relevance</option>
+              <option value="followers">Follower requirements</option>
+              <option value="platform">Platform match</option>
+              <option value="tone">Tone / brand safety</option>
+              <option value="audience">Audience fit</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <div class="btn-left">
+            <button class="primary-btn" id="runBtn">Match Creators</button>
+            <button class="ghost-btn" id="sampleBtn">Load Sample</button>
+          </div>
+          <button class="ghost-btn" id="clearBtn">Clear</button>
+        </div>
+
+        <div class="helper">Follower examples the tool understands: 100K, 250,000, 1.2M, “over 100,000 followers,” “minimum 50K,” and “3 creators over 100K.”</div>
+
+        <div id="errEl" class="err"></div>
+        <div id="loadEl" class="loading">
+          <div class="spinner"></div>
+          <span>Scoring creator fit...</span>
+        </div>
+      </section>
+
+      <section id="resultsEl" class="results">
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-label">Creators analyzed</div>
+            <div class="metric-value" id="mAnalyzed">—</div>
+            <div class="metric-sub">Profiles parsed from input</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Top match score</div>
+            <div class="metric-value" id="mTop">—</div>
+            <div class="metric-sub" id="mTopSub">Highest strategic fit</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Follower criteria</div>
+            <div class="metric-value" id="mFollower">—</div>
+            <div class="metric-sub">Detected from brief</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Campaign themes</div>
+            <div class="metric-value" id="mThemes">—</div>
+            <div class="metric-sub">Detected fit signals</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="section-title">
+            <h2>Recommended creators</h2>
+            <span class="pill" id="matchCount">Top matches</span>
+          </div>
+          <div id="criteriaBox" class="criteria-box"></div>
+          <div id="creatorResults"></div>
+        </div>
+
+        <div class="panel">
+          <div class="section-title">
+            <h2>Shortlist summary</h2>
+            <button class="copy-btn" id="copyBtn">Copy Summary</button>
+          </div>
+          <div id="exportBox" class="export-box"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <script>
+    const SAMPLE_BRIEF = `We need 3 creators with over 100,000 followers for an IKEA Canada small-space living campaign targeting Gen Z and millennial renters in Toronto and Vancouver. Prioritize TikTok and Instagram creators with apartment styling, renter-friendly decor, IKEA hacks, sustainability, storage solutions, affordable living, cozy design, and practical organization. Tone should feel authentic, warm, stylish, useful, and visually strong. Avoid creators whose content feels too luxury, controversial, overly chaotic, or unrelated to home/lifestyle.`;
+
+    const SAMPLE_CREATORS = `@homewithmaya — TikTok + Instagram. 185K followers. Toronto renter creating small-space apartment styling, IKEA hacks, renter-friendly decor, budget home finds, warm minimalist aesthetic, cozy organization, Gen Z and young millennial audience.
+
+@budgetbitescanada — TikTok. 240,000 followers. Canadian grocery budgeting, meal prep, affordable living, student tips, practical lifestyle advice, friendly and useful tone, strong Gen Z audience.
+
+@streetstylejules — TikTok. 310K followers. Fashion, streetwear, nightlife, trend commentary, bold humour, viral audio, urban Gen Z audience, edgy tone.
+
+@greenlivingnora — Instagram + YouTube. 128K followers. Sustainability, low-waste living, eco-friendly home swaps, mindful consumption, calm educational tone, millennial audience.
+
+@condodiariesTO — Instagram. Followers: 97,000. Toronto condo living, compact furniture, home organization, neutral decor, renter advice, real estate-adjacent lifestyle content.
+
+@luxehomealex — Instagram. 420K followers. Luxury interiors, designer furniture, high-end renovations, aspirational home tours, affluent homeowner audience.
+
+@diywithsam — TikTok + YouTube Shorts. 156K followers. DIY furniture flips, affordable decor, storage hacks, renter-friendly upgrades, energetic tutorial style.
+
+@momentswithlayla — Instagram. 112K followers. Lifestyle, soft home aesthetics, morning routines, candles, cozy apartment content, warm visuals, mostly millennial women.
+
+@techandtea — YouTube. 205K followers. Smart home tech, productivity, desk setups, gadgets, reviews, practical but less decor-focused.
+
+@chaoscommentary — TikTok. 900K followers. Pop culture commentary, drama reactions, controversial humour, very high engagement, limited brand safety.`;
+
+    let uploadedCreators = [];
+
+    const platformTerms = [
+      "tiktok", "instagram", "youtube", "youtube shorts", "shorts", "reddit", "podcast", "blog",
+      "newsletter", "x", "twitter", "pinterest", "linkedin", "snapchat"
+    ];
+
+    const audienceTerms = [
+      "gen z", "millennial", "young millennial", "students", "student", "parents", "moms", "families",
+      "professionals", "renters", "renter", "homeowners", "canadian", "canada", "toronto", "vancouver",
+      "ottawa", "montreal", "urban", "women", "men", "beauty lovers", "foodies", "gamers", "creators"
+    ];
+
+    const toneTerms = [
+      "authentic", "warm", "friendly", "educational", "practical", "stylish", "premium", "luxury",
+      "minimalist", "bold", "edgy", "funny", "humour", "chaotic", "calm", "aspirational", "cozy",
+      "trustworthy", "relatable", "visual", "polished", "controversial", "useful", "soft", "energetic"
+    ];
+
+    const riskTerms = [
+      "controversial", "scandal", "drama", "political", "unsafe", "explicit", "offensive", "chaotic",
+      "polarizing", "high risk", "limited brand safety", "edgy"
+    ];
+
+    const nicheLexicon = [
+      "home", "decor", "apartment", "interior", "interiors", "design", "small-space", "small space",
+      "organization", "storage", "renter", "renter-friendly", "diy", "furniture", "ikea", "lifestyle",
+      "fashion", "beauty", "makeup", "skincare", "food", "grocery", "budget", "finance", "travel",
+      "fitness", "wellness", "sustainability", "sustainable", "eco", "low-waste", "tech", "smart home",
+      "productivity", "parenting", "gaming", "education", "career", "student", "luxury", "real estate",
+      "condo", "automotive", "sports", "music", "culture", "commentary", "nightlife", "beauty launch"
+    ];
+
+    document.getElementById("sampleBtn").addEventListener("click", () => {
+      document.getElementById("brief").value = SAMPLE_BRIEF;
+      document.getElementById("creators").value = SAMPLE_CREATORS;
+      uploadedCreators = [];
+      setFileStatus("");
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      document.getElementById("brief").value = "";
+      document.getElementById("creators").value = "";
+      document.getElementById("fileInput").value = "";
+      uploadedCreators = [];
+      setFileStatus("");
+      document.getElementById("resultsEl").style.display = "none";
+      hideErr();
+    });
+
+    document.getElementById("runBtn").addEventListener("click", runMatch);
+    document.getElementById("copyBtn").addEventListener("click", copySummary);
+    document.getElementById("fileInput").addEventListener("change", handleFileUpload);
+
+    async function handleFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      hideErr();
+      setFileStatus("Reading file...");
+
+      try {
+        const rows = await readCreatorFile(file);
+        uploadedCreators = rowsToCreators(rows);
+
+        if (!uploadedCreators.length) {
+          setFileStatus("");
+          showErr("The file loaded, but I could not detect creator rows. Check that the sheet has creator/profile information.");
+          return;
+        }
+
+        setFileStatus(`Loaded ${uploadedCreators.length} creators from ${file.name}. You can still add pasted creators below.`);
+      } catch (error) {
+        setFileStatus("");
+        showErr("File upload failed: " + error.message);
+      }
+    }
+
+    function readCreatorFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+          try {
+            const data = e.target.result;
+            const workbook = XLSX.read(data, { type: "array" });
+            const firstSheet = workbook.SheetNames[0];
+            const sheet = workbook.Sheets[firstSheet];
+            const rows = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+            resolve(rows);
+          } catch (error) {
+            reject(error);
+          }
+        };
+
+        reader.onerror = () => reject(new Error("Could not read file."));
+        reader.readAsArrayBuffer(file);
+      });
+    }
+
+    function rowsToCreators(rows) {
+      return rows.map((row, index) => {
+        const normalized = normalizeRowKeys(row);
+
+        const name = pick(normalized, ["creator", "name", "creator name", "handle", "username", "account"]) || `Creator ${index + 1}`;
+        const handle = pick(normalized, ["handle", "username", "account"]) || "";
+        const description = pick(normalized, ["description", "bio", "profile", "creator description", "notes", "about"]) || "";
+        const platform = pick(normalized, ["platform", "platforms", "channel", "social platform"]) || "";
+        const followersRaw = pick(normalized, ["followers", "following", "follower count", "audience size", "reach", "total followers"]) || "";
+        const audience = pick(normalized, ["audience", "target audience", "demographic", "demographics"]) || "";
+        const location = pick(normalized, ["location", "city", "market", "country"]) || "";
+        const niche = pick(normalized, ["niche", "category", "vertical", "content pillar", "content type"]) || "";
+        const tone = pick(normalized, ["tone", "style", "brand safety", "voice"]) || "";
+
+        const combined = [
+          handle,
+          platform,
+          followersRaw ? `${followersRaw} followers` : "",
+          description,
+          audience,
+          location,
+          niche,
+          tone
+        ].filter(Boolean).join(". ");
+
+        const followers = parseFollowers(`${followersRaw} ${combined}`);
+
+        return {
+          name: String(name).trim(),
+          handle: String(handle).trim(),
+          description: combined || Object.values(row).join(". "),
+          raw: combined || Object.values(row).join(". "),
+          followers,
+          source: "file",
+          profile: profileText(combined || Object.values(row).join(". "))
+        };
+      }).filter(c => c.description.trim().length || c.name.trim().length);
+    }
+
+    function runMatch() {
+      const brief = document.getElementById("brief").value.trim();
+      const creatorText = document.getElementById("creators").value.trim();
+      const topN = Number(document.getElementById("topN").value);
+      const priority = document.getElementById("priority").value;
+
+      hideErr();
+
+      if (!brief) {
+        showErr("Please add a campaign or project description.");
+        return;
+      }
+
+      if (!creatorText && uploadedCreators.length === 0) {
+        showErr("Please paste a creator list or upload an Excel/CSV file.");
+        return;
+      }
+
+      setLoading(true);
+
+      setTimeout(() => {
+        try {
+          const pastedCreators = creatorText ? parseCreators(creatorText) : [];
+          const creators = [...uploadedCreators, ...pastedCreators];
+
+          if (!creators.length) {
+            showErr("I could not detect creators. Try uploading a sheet or putting one creator per line with a name, followers, and description.");
+            setLoading(false);
+            return;
+          }
+
+          const briefProfile = profileText(brief);
+          const followerRule = parseFollowerRule(brief);
+
+          const scoredAll = creators
+            .map(creator => scoreCreator(creator, briefProfile, priority, followerRule))
+            .sort((a, b) => b.score - a.score);
+
+          const selected = selectMatches(scoredAll, topN, followerRule);
+
+          renderResults(selected, creators, briefProfile, followerRule, scoredAll);
+        } catch (error) {
+          showErr("Matching failed: " + error.message);
+        } finally {
+          setLoading(false);
+        }
+      }, 300);
+    }
+
+    function parseCreators(text) {
+      const cleaned = text.replace(/\r/g, "");
+      let blocks = cleaned
+        .split(/\n\s*\n/g)
+        .map(x => x.trim())
+        .filter(Boolean);
+
+      if (blocks.length <= 1) {
+        blocks = cleaned
+          .split(/\n(?=\s*(?:\d+\.|-|•|@|[A-Z][\w\s'.-]{1,40}\s*[—:-]))/g)
+          .map(x => x.trim())
+          .filter(Boolean);
+      }
+
+      if (blocks.length <= 1) {
+        blocks = cleaned
+          .split(/(?=@[A-Za-z0-9_.-]+\s*[—:-])/g)
+          .map(x => x.trim())
+          .filter(Boolean);
+      }
+
+      return blocks.map((block, index) => {
+        const normalized = block.replace(/^\s*(?:\d+\.|-|•)\s*/, "").trim();
+        const nameMatch = normalized.match(/^(@?[A-Za-z0-9_. '-]{2,60}?)(?:\s*[—:-]\s+|\s{2,})/);
+        const handleMatch = normalized.match(/@[A-Za-z0-9_.-]+/);
+
+        let name = "";
+        let description = normalized;
+
+        if (nameMatch) {
+          name = nameMatch[1].trim();
+          description = normalized.slice(nameMatch[0].length).trim();
+        } else if (handleMatch) {
+          name = handleMatch[0];
+          description = normalized.replace(handleMatch[0], "").replace(/^[—:-]\s*/, "").trim();
+        } else {
+          name = "Creator " + (index + 1);
+        }
+
+        const followers = parseFollowers(normalized);
+
+        return {
+          name,
+          handle: handleMatch ? handleMatch[0] : "",
+          description: description || normalized,
+          raw: normalized,
+          followers,
+          source: "pasted",
+          profile: profileText(normalized)
+        };
+      });
+    }
+
+    function profileText(text) {
+      const lower = normalize(text);
+      const tokens = tokenize(lower);
+
+      return {
+        lower,
+        tokens,
+        platforms: findTerms(lower, platformTerms),
+        audiences: findTerms(lower, audienceTerms),
+        tones: findTerms(lower, toneTerms),
+        risks: findTerms(lower, riskTerms),
+        niches: findTerms(lower, nicheLexicon),
+        keywords: importantKeywords(tokens)
+      };
+    }
+
+    function parseFollowerRule(brief) {
+      const lower = normalize(brief);
+      const countPatterns = [
+        /(\d+)\s+(?:creators?|influencers?|profiles?)\s+(?:with|over|above|at least|minimum|min\.?)\s+([\d,.]+)\s*([km])?\s*(?:followers|following)?/i,
+        /(?:need|want|select|shortlist)\s+(\d+)\s+(?:creators?|influencers?|profiles?).{0,40}?(?:over|above|at least|minimum|min\.?)\s+([\d,.]+)\s*([km])?\s*(?:followers|following)?/i
+      ];
+
+      let requiredCount = null;
+      let minFollowers = null;
+
+      for (const pattern of countPatterns) {
+        const match = lower.match(pattern);
+        if (match) {
+          requiredCount = Number(match[1]);
+          minFollowers = parseNumberWithSuffix(match[2], match[3]);
+          break;
+        }
+      }
+
+      if (!minFollowers) {
+        const minPatterns = [
+          /(?:over|above|at least|minimum|min\.?)\s+([\d,.]+)\s*([km])?\s*(?:followers|following)/i,
+          /([\d,.]+)\s*([km])\+?\s*(?:followers|following)/i,
+          /followers?\s*(?:over|above|at least|minimum|min\.?|>|>=)\s*([\d,.]+)\s*([km])?/i
+        ];
+
+        for (const pattern of minPatterns) {
+          const match = lower.match(pattern);
+          if (match) {
+            minFollowers = parseNumberWithSuffix(match[1], match[2]);
+            break;
+          }
+        }
+      }
+
+      return {
+        minFollowers,
+        requiredCount,
+        hasRule: Boolean(minFollowers),
+        label: minFollowers
+          ? `${requiredCount ? requiredCount + " creators with " : ""}${formatFollowers(minFollowers)}+ followers`
+          : "No explicit follower minimum"
+      };
+    }
+
+    function parseFollowers(text) {
+      const lower = normalize(String(text));
+
+      const labelled = lower.match(/(?:followers|following|audience size|follower count|reach|total followers)\s*[:=-]?\s*([\d,.]+)\s*([km])?/i);
+      if (labelled) return parseNumberWithSuffix(labelled[1], labelled[2]);
+
+      const beforeLabel = lower.match(/([\d,.]+)\s*([km])?\s*(?:followers|following)/i);
+      if (beforeLabel) return parseNumberWithSuffix(beforeLabel[1], beforeLabel[2]);
+
+      const compact = lower.match(/\b([\d,.]+)\s*([km])\b/i);
+      if (compact) return parseNumberWithSuffix(compact[1], compact[2]);
+
+      return null;
+    }
+
+    function parseNumberWithSuffix(value, suffix) {
+      const cleaned = String(value).replace(/,/g, "");
+      let number = Number(cleaned);
+      if (!Number.isFinite(number)) return null;
+
+      const s = suffix ? suffix.toLowerCase() : "";
+      if (s === "k") number *= 1000;
+      if (s === "m") number *= 1000000;
+
+      return Math.round(number);
+    }
+
+    function scoreCreator(creator, brief, priority, followerRule) {
+      const c = creator.profile;
+
+      const nicheMatches = overlap(c.niches, brief.niches);
+      const platformMatches = overlap(c.platforms, brief.platforms);
+      const audienceMatches = overlap(c.audiences, brief.audiences);
+      const toneMatches = overlap(c.tones, brief.tones);
+      const keywordMatches = overlap(c.keywords, brief.keywords).slice(0, 12);
+      const riskMatches = c.risks;
+
+      const missingNiches = brief.niches.filter(x => !c.niches.includes(x)).slice(0, 5);
+      const missingPlatforms = brief.platforms.filter(x => !c.platforms.includes(x)).slice(0, 3);
+      const missingAudiences = brief.audiences.filter(x => !c.audiences.includes(x)).slice(0, 3);
+
+      const followerFit = calculateFollowerFit(creator.followers, followerRule);
+      const weights = getWeights(priority);
+
+      let score = 0;
+      score += scorePart(nicheMatches.length, Math.max(brief.niches.length, 3), weights.niche);
+      score += scorePart(platformMatches.length, Math.max(brief.platforms.length, 2), weights.platform);
+      score += scorePart(audienceMatches.length, Math.max(brief.audiences.length, 3), weights.audience);
+      score += scorePart(toneMatches.length, Math.max(brief.tones.length, 3), weights.tone);
+      score += scorePart(keywordMatches.length, 10, weights.keyword);
+      score += followerFit.scoreBoost;
+
+      if (riskMatches.length) score -= Math.min(18, riskMatches.length * 7);
+      if (creator.description.length > 70) score += 3;
+      if (creator.description.length > 180) score += 3;
+
+      score = clamp(Math.round(score), 0, 100);
+
+      const strengths = [
+        ...nicheMatches.map(x => `Niche: ${titleCase(x)}`),
+        ...platformMatches.map(x => `Platform: ${titleCase(x)}`),
+        ...audienceMatches.map(x => `Audience: ${titleCase(x)}`),
+        ...toneMatches.map(x => `Tone: ${titleCase(x)}`)
+      ];
+
+      if (creator.followers) strengths.unshift(`Followers: ${formatFollowers(creator.followers)}`);
+      if (followerFit.meetsRule) strengths.unshift("Meets follower requirement");
+
+      const gaps = [
+        ...missingNiches.map(x => `Missing: ${titleCase(x)}`),
+        ...missingPlatforms.map(x => `Platform gap: ${titleCase(x)}`),
+        ...missingAudiences.map(x => `Audience gap: ${titleCase(x)}`),
+        ...riskMatches.map(x => `Watchout: ${titleCase(x)}`)
+      ];
+
+      if (followerRule.hasRule && !followerFit.meetsRule) {
+        gaps.unshift(creator.followers ? `Below follower minimum` : "Follower count missing");
+      }
+
+      const reason = buildReason(creator, {
+        score,
+        nicheMatches,
+        platformMatches,
+        audienceMatches,
+        toneMatches,
+        keywordMatches,
+        riskMatches,
+        followerFit,
+        followerRule
+      });
+
+      const recommendation = buildRecommendation(creator, {
+        score,
+        nicheMatches,
+        platformMatches,
+        audienceMatches,
+        toneMatches,
+        riskMatches,
+        followerFit,
+        followerRule
+      });
+
+      return {
+        ...creator,
+        score,
+        strengths: strengths.slice(0, 11),
+        gaps: gaps.slice(0, 8),
+        reason,
+        recommendation,
+        followerFit,
+        matchData: {
+          nicheMatches,
+          platformMatches,
+          audienceMatches,
+          toneMatches,
+          keywordMatches,
+          riskMatches
+        }
+      };
+    }
+
+    function calculateFollowerFit(followers, rule) {
+      if (!rule.hasRule) {
+        return {
+          meetsRule: true,
+          scoreBoost: followers ? Math.min(8, Math.log10(followers) * 1.3) : 0,
+          label: followers ? `${formatFollowers(followers)} followers` : "No follower count"
+        };
+      }
+
+      if (!followers) {
+        return {
+          meetsRule: false,
+          scoreBoost: -10,
+          label: "Follower count missing"
+        };
+      }
+
+      if (followers >= rule.minFollowers) {
+        return {
+          meetsRule: true,
+          scoreBoost: 15,
+          label: `${formatFollowers(followers)} followers`
+        };
+      }
+
+      const ratio = followers / rule.minFollowers;
+      return {
+        meetsRule: false,
+        scoreBoost: Math.round(-16 + ratio * 8),
+        label: `${formatFollowers(followers)} followers`
+      };
+    }
+
+    function selectMatches(scoredAll, topN, followerRule) {
+      if (!followerRule.hasRule || !followerRule.requiredCount) {
+        return scoredAll.slice(0, topN);
+      }
+
+      const qualified = scoredAll.filter(c => c.followerFit.meetsRule);
+      const unqualified = scoredAll.filter(c => !c.followerFit.meetsRule);
+
+      const selected = [];
+      selected.push(...qualified.slice(0, Math.min(followerRule.requiredCount, qualified.length)));
+
+      for (const creator of scoredAll) {
+        if (selected.length >= topN) break;
+        if (!selected.includes(creator)) selected.push(creator);
+      }
+
+      return selected.slice(0, topN);
+    }
+
+    function getWeights(priority) {
+      const base = { niche: 30, platform: 15, audience: 16, tone: 14, keyword: 10 };
+      if (priority === "niche") return { niche: 42, platform: 12, audience: 14, tone: 12, keyword: 8 };
+      if (priority === "followers") return { niche: 25, platform: 13, audience: 13, tone: 12, keyword: 7 };
+      if (priority === "platform") return { niche: 25, platform: 28, audience: 14, tone: 12, keyword: 8 };
+      if (priority === "tone") return { niche: 25, platform: 12, audience: 14, tone: 28, keyword: 8 };
+      if (priority === "audience") return { niche: 25, platform: 12, audience: 28, tone: 14, keyword: 8 };
+      return base;
+    }
+
+    function scorePart(matches, denominator, weight) {
+      if (denominator <= 0) return 0;
+      return Math.min(weight, (matches / denominator) * weight);
+    }
+
+    function buildReason(creator, data) {
+      const pieces = [];
+
+      if (data.nicheMatches.length) pieces.push(`content relevance through ${formatList(data.nicheMatches.slice(0, 4))}`);
+      if (data.platformMatches.length) pieces.push(`platform alignment on ${formatList(data.platformMatches.slice(0, 3))}`);
+      if (data.audienceMatches.length) pieces.push(`audience fit around ${formatList(data.audienceMatches.slice(0, 3))}`);
+      if (data.toneMatches.length) pieces.push(`brand tone compatibility through ${formatList(data.toneMatches.slice(0, 4))}`);
+
+      if (data.followerRule.hasRule) {
+        pieces.push(data.followerFit.meetsRule
+          ? `meets the follower requirement with ${formatFollowers(creator.followers)} followers`
+          : creator.followers
+            ? `falls below the follower requirement at ${formatFollowers(creator.followers)} followers`
+            : `does not include a follower count`);
+      } else if (creator.followers) {
+        pieces.push(`has ${formatFollowers(creator.followers)} followers`);
+      }
+
+      if (!pieces.length) pieces.push("limited direct overlap with the brief, but some usable creator profile information was detected");
+
+      let sentence = `${creator.name} scores ${data.score}/100 because of ${pieces.join(", ")}.`;
+
+      if (data.riskMatches.length) {
+        sentence += ` Watchouts include ${formatList(data.riskMatches.slice(0, 3))}, so brand safety should be reviewed before outreach.`;
+      }
+
+      return sentence;
+    }
+
+    function buildRecommendation(creator, data) {
+      const angle = formatList([...data.nicheMatches, ...data.toneMatches].slice(0, 4)) || "their strongest content pillars";
+
+      if (data.followerRule.hasRule && !data.followerFit.meetsRule) {
+        return `Use as a backup or niche-support option. The creator may fit the content angle, but they do not fully satisfy the follower threshold in the brief.`;
+      }
+
+      if (data.score >= 80) {
+        return `Recommended as a priority outreach target. Position the campaign around ${angle} and give them creative room to make the content feel native to their audience.`;
+      }
+
+      if (data.score >= 65) {
+        return `Recommended as a strong secondary option. Best used for a targeted content angle where their strongest fit areas are clearly reflected in the deliverables.`;
+      }
+
+      if (data.score >= 50) {
+        return `Potential fit, but use selectively. This creator may work for a narrower execution or supporting content, but they are not the strongest strategic match.`;
+      }
+
+      return `Lower-priority fit. Keep as a backup unless there is a specific audience, platform, or follower-size reason to include them.`;
+    }
+
+    function renderResults(scored, allCreators, briefProfile, followerRule, scoredAll) {
+      const resultsEl = document.getElementById("resultsEl");
+      const container = document.getElementById("creatorResults");
+      const exportBox = document.getElementById("exportBox");
+      const criteriaBox = document.getElementById("criteriaBox");
+
+      container.innerHTML = "";
+
+      document.getElementById("mAnalyzed").textContent = allCreators.length;
+      document.getElementById("mTop").textContent = scored[0] ? scored[0].score : "—";
+      document.getElementById("mTopSub").textContent = scored[0] ? scored[0].name : "Highest strategic fit";
+      document.getElementById("mFollower").textContent = followerRule.hasRule ? formatCompact(followerRule.minFollowers) + "+" : "None";
+      document.getElementById("mThemes").textContent = briefProfile.niches.length || briefProfile.keywords.length;
+      document.getElementById("matchCount").textContent = `${scored.length} recommended`;
+
+      const qualifiedCount = scoredAll.filter(c => followerRule.hasRule && c.followerFit.meetsRule).length;
+
+      if (followerRule.hasRule) {
+        criteriaBox.style.display = "block";
+        criteriaBox.textContent = followerRule.requiredCount
+          ? `Detected follower rule: shortlist at least ${followerRule.requiredCount} creator(s) with ${formatFollowers(followerRule.minFollowers)}+ followers. ${qualifiedCount} creator(s) in the full list meet this threshold.`
+          : `Detected follower rule: prioritize creators with ${formatFollowers(followerRule.minFollowers)}+ followers. ${qualifiedCount} creator(s) in the full list meet this threshold.`;
+      } else {
+        criteriaBox.style.display = "none";
+        criteriaBox.textContent = "";
+      }
+
+      if (!scored.length) {
+        container.innerHTML = `<div class="empty">No matches found. Add more creator descriptions or campaign details.</div>`;
+        exportBox.textContent = "";
+        resultsEl.style.display = "flex";
+        return;
+      }
+
+      scored.forEach((creator, index) => {
+        const card = document.createElement("div");
+        card.className = "creator-card";
+
+        const strengthTags = creator.strengths.map(x => `<span class="tag tag-good">${escapeHtml(x)}</span>`).join("");
+        const gapTags = creator.gaps.map(x => `<span class="tag tag-gap">${escapeHtml(x)}</span>`).join("");
+
+        const followersText = creator.followers ? formatFollowers(creator.followers) : "Unknown";
+        const platformText = creator.profile.platforms.length ? formatList(creator.profile.platforms.slice(0, 3)) : "Platform not specified";
+        const sourceText = creator.source === "file" ? "Uploaded file" : "Pasted input";
+
+        card.innerHTML = `
+          <div class="creator-top">
+            <div>
+              <div class="creator-name">${index + 1}. ${escapeHtml(creator.name)}</div>
+              <div class="creator-meta">${escapeHtml(creator.description)}</div>
+              <div class="creator-stats">
+                <span class="stat-pill">Followers: ${escapeHtml(followersText)}</span>
+                <span class="stat-pill">Platform: ${escapeHtml(platformText)}</span>
+                <span class="stat-pill">${escapeHtml(sourceText)}</span>
+              </div>
+            </div>
+            <div class="score-badge">
+              <div class="score-num">${creator.score}</div>
+              <div class="score-label">Match</div>
+            </div>
+          </div>
+
+          <div class="bar"><div class="bar-fill" style="width:${creator.score}%"></div></div>
+
+          <div class="tag-row">
+            ${strengthTags || `<span class="tag tag-neutral">General fit</span>`}
+            ${gapTags}
+          </div>
+
+          <div class="reason">${escapeHtml(creator.reason)}</div>
+          <div class="recommendation"><strong>Recommended use:</strong> ${escapeHtml(creator.recommendation)}</div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      exportBox.textContent = buildExportSummary(scored, briefProfile, followerRule, scoredAll);
+      resultsEl.style.display = "flex";
+      resultsEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function buildExportSummary(scored, briefProfile, followerRule, scoredAll) {
+      const themes = briefProfile.niches.length
+        ? formatList(briefProfile.niches.slice(0, 8))
+        : formatList(briefProfile.keywords.slice(0, 8));
+
+      let output = `Creator shortlist summary\n`;
+      output += `Detected campaign themes: ${themes || "General brand campaign"}\n`;
+
+      if (followerRule.hasRule) {
+        const qualifiedCount = scoredAll.filter(c => c.followerFit.meetsRule).length;
+        output += `Follower requirement: ${followerRule.label}. ${qualifiedCount} creator(s) meet this threshold.\n`;
+      }
+
+      output += `\n`;
+
+      scored.forEach((creator, index) => {
+        output += `${index + 1}. ${creator.name} — ${creator.score}/100`;
+        output += creator.followers ? ` — ${formatFollowers(creator.followers)} followers\n` : ` — followers unknown\n`;
+        output += `Why they fit: ${creator.reason}\n`;
+        output += `Recommended use: ${creator.recommendation}\n\n`;
+      });
+
+      return output.trim();
+    }
+
+    async function copySummary() {
+      const text = document.getElementById("exportBox").textContent;
+      await navigator.clipboard.writeText(text);
+      const btn = document.getElementById("copyBtn");
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = "Copy Summary"; }, 1800);
+    }
+
+    function normalizeRowKeys(row) {
+      const out = {};
+      Object.keys(row).forEach(key => {
+        out[String(key).trim().toLowerCase()] = row[key];
+      });
+      return out;
+    }
+
+    function pick(row, keys) {
+      for (const key of keys) {
+        if (row[key] !== undefined && row[key] !== null && String(row[key]).trim() !== "") {
+          return row[key];
+        }
+      }
+      return "";
+    }
+
+    function findTerms(text, terms) {
+      return terms.filter(term => text.includes(term.toLowerCase()));
+    }
+
+    function overlap(a, b) {
+      const setB = new Set(b);
+      return [...new Set(a)].filter(x => setB.has(x));
+    }
+
+    function tokenize(text) {
+      return text
+        .replace(/[^\w\s-]/g, " ")
+        .split(/\s+/)
+        .map(x => x.trim())
+        .filter(x => x.length > 2);
+    }
+
+    function importantKeywords(tokens) {
+      const stop = new Set([
+        "the", "and", "for", "with", "that", "this", "from", "are", "who", "will", "should", "into",
+        "their", "they", "them", "need", "needs", "brand", "campaign", "creator", "creators", "content",
+        "profile", "description", "audience", "tone", "ideal", "avoid", "strong", "best", "like",
+        "followers", "following", "over", "above", "minimum", "three", "with"
+      ]);
+
+      const counts = new Map();
+      tokens.forEach(token => {
+        if (stop.has(token)) return;
+        counts.set(token, (counts.get(token) || 0) + 1);
+      });
+
+      return [...counts.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .map(([word]) => word)
+        .slice(0, 42);
+    }
+
+    function normalize(text) {
+      return String(text)
+        .toLowerCase()
+        .replace(/[’]/g, "'")
+        .replace(/[–—]/g, "-");
+    }
+
+    function formatList(items) {
+      const clean = [...new Set(items)].filter(Boolean).map(titleCase);
+      if (!clean.length) return "";
+      if (clean.length === 1) return clean[0];
+      if (clean.length === 2) return `${clean[0]} and ${clean[1]}`;
+      return clean.slice(0, -1).join(", ") + ", and " + clean[clean.length - 1];
+    }
+
+    function titleCase(str) {
+      return String(str)
+        .replace(/-/g, " ")
+        .replace(/\w\S*/g, txt => txt.charAt(0).toUpperCase() + txt.slice(1).toLowerCase())
+        .replace(/\bAi\b/g, "AI")
+        .replace(/\bDiy\b/g, "DIY")
+        .replace(/\bIkea\b/g, "IKEA")
+        .replace(/\bGen Z\b/g, "Gen Z")
+        .replace(/\bTiktok\b/g, "TikTok")
+        .replace(/\bYoutube\b/g, "YouTube");
+    }
+
+    function formatFollowers(num) {
+      if (!num) return "Unknown";
+      if (num >= 1000000) return (num / 1000000).toFixed(num % 1000000 === 0 ? 0 : 1) + "M";
+      if (num >= 1000) return (num / 1000).toFixed(num % 1000 === 0 ? 0 : 1) + "K";
+      return String(num);
+    }
+
+    function formatCompact(num) {
+      return formatFollowers(num);
+    }
+
+    function clamp(num, min, max) {
+      return Math.min(Math.max(num, min), max);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function setLoading(on) {
+      document.getElementById("loadEl").style.display = on ? "flex" : "none";
+      document.getElementById("runBtn").disabled = on;
+    }
+
+    function showErr(msg) {
+      const el = document.getElementById("errEl");
+      el.textContent = msg;
+      el.style.display = "block";
+    }
+
+    function hideErr() {
+      document.getElementById("errEl").style.display = "none";
+    }
+
+    function setFileStatus(msg) {
+      const el = document.getElementById("fileStatus");
+      el.textContent = msg;
+      el.style.display = msg ? "block" : "none";
+    }
+  </script>
+</body>
+</html>

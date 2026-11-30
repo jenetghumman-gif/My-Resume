@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jenet Ghumman, Data and Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a colour-coded résumé. Each employer is a full-width colour band; a role and skill filter dims everything it does not touch; projects open as live demos in place. */
+:root{
+  --paper:#F5F2FC; --card:#FFFFFF; --ink:#1B1530; --muted:#5B5473; --line:#DDD6EE; --hi:#FFE14D;
+  --vn:#5A2BD8; --ed:#0B7A73; --bd:#C2410C; --uo:#9B1B30; --agb:#1E40AF; --edms:#2B7A3D; --res:#1B1530; --sk:#0E5FA8;
+  --display:"Gabarito","Helvetica Neue",Arial,sans-serif;
+  --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--body);padding-bottom:env(safe-area-inset-bottom,0px);-webkit-text-size-adjust:100%}
+h1,h2,h3,h4{font-family:var(--display);margin:0;text-wrap:balance}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.band :focus-visible,.res-band :focus-visible{outline-color:#fff}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* ribbon */
+.ribbon{width:100%;max-width:100vw;overflow:hidden;position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.rail{display:flex;gap:8px;overflow-x:auto;padding:10px 20px;scrollbar-width:none;max-width:1080px;margin:0 auto}
+.rail::-webkit-scrollbar{display:none}
+.rail a{flex:none;display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font:600 .92rem var(--display);text-decoration:none;white-space:nowrap}
+.rail a i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.rail a .n{display:none;min-width:1.4em;text-align:center;border-radius:999px;background:var(--hi);color:var(--ink);font-size:.8rem;padding:0 6px}
+body.lens .rail a .n{display:inline-block}
+.rail a[aria-current="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.rail a[aria-current="true"] i{background:#fff}
+body.lens .rail a.quiet{opacity:.45}
+
+/* hero + lens */
+.hero{padding:40px 0 44px}
+.hi{font:600 1.15rem var(--display);color:var(--vn);letter-spacing:.01em}
+h1{font-size:clamp(2.8rem,11vw,6.2rem);font-weight:800;line-height:.98;letter-spacing:-.035em;margin-top:6px}
+.tag{margin-top:14px;font:600 clamp(1.15rem,3.6vw,1.6rem)/1.3 var(--display);color:var(--ink)}
+.intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;margin-top:30px}
+.icard{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.icard h2{font:800 1.2rem var(--display);color:var(--vn)}
+.icard p,.icard li{color:var(--ink)}
+.now{display:grid;gap:8px;margin-top:4px;color:var(--muted)}
+.now li{padding-left:16px;position:relative}
+.now li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--vn)}
+.icard .proj a{font-weight:600;text-underline-offset:3px}
+.h2s{font:800 1.2rem var(--display);margin:34px 0 10px}
+
+/* timeline */
+.tl{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px 14px}
+.tl-axis{position:relative;height:22px;margin-left:112px;font:600 .78rem var(--display);color:var(--muted)}
+.tl-axis span{position:absolute;transform:translateX(0)}
+.tl-row{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;min-height:36px}
+.tl-name{font:600 .9rem var(--display);text-decoration:none;color:var(--ink);padding:6px 0}
+.tl-name:hover{color:var(--c);text-decoration:underline}
+.tl-track{position:relative;height:22px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/6));border-radius:4px}
+.tl-bar{position:absolute;top:2px;height:18px;border-radius:5px;background:var(--c);min-width:8px;transition:transform .15s}
+.tl-bar:hover,.tl-bar:focus-visible{transform:scaleY(1.25)}
+
+/* explore panel */
+.explore{margin-top:34px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:22px}
+.explore h2{font:800 1.4rem var(--display)}
+.exs{color:var(--muted);margin-top:4px}
+.gl{margin-top:18px;font:800 .78rem var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lens{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.lens button{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);font:600 .95rem var(--display);cursor:pointer}
+.lens.roles button{border-width:2.5px}
+.lens.fields button{border-style:dashed;border-width:2px}
+.lens.fields button[aria-pressed="true"]{border-style:solid}
+body.lens-f .chips span[data-s]{opacity:1}
+.lens button .ct{font-size:.8rem;min-width:1.5em;text-align:center;padding:0 6px;border-radius:999px;background:var(--paper);color:var(--muted)}
+.lens button:hover{background:var(--hi)}
+.lens button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.lens button[aria-pressed="true"] .ct{background:var(--hi);color:var(--ink)}
+.readout{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.98rem;min-height:3.2em}
+
+/* bands */
+.co{scroll-margin-top:70px}
+.band{background:var(--c);color:#fff;position:relative;overflow:hidden;padding:40px 0 34px}
+.band::after{content:"";position:absolute;right:-70px;top:-90px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.13)}
+.band .wrap{position:relative;z-index:1}
+.band h2{font-size:clamp(2.2rem,8.5vw,4.4rem);font-weight:800;letter-spacing:-.03em;line-height:1}
+.band .role{margin-top:12px;font:600 1.15rem/1.3 var(--display)}
+.band .when{margin-top:4px;opacity:.9}
+.band .blurb{margin-top:14px;max-width:34em;opacity:.95}
+body.lens .co.quiet .band{opacity:.5}
+.body{padding:28px 20px 48px;max-width:1080px;margin:0 auto}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px;align-items:start}
+.sub{font:600 1rem var(--display);color:var(--c);margin:22px 0 8px}
+.sub:first-child{margin-top:0}
+
+/* bullets */
+.built li{position:relative;padding:9px 12px 9px 30px;margin-bottom:4px;border-radius:6px;transition:opacity .2s,background-color .2s}
+.built li::before{content:"";position:absolute;left:11px;top:1.05em;width:9px;height:9px;border-radius:2px;background:var(--c)}
+.built li.k{box-shadow:inset 4px 0 0 var(--hi);background:color-mix(in srgb,var(--hi) 22%,white)}
+.built li.k b{font-weight:600}
+body.lens [data-s]{opacity:.32}
+body.lens [data-s].hit{opacity:1;background:color-mix(in srgb,var(--c,var(--ink)) 14%,white)}
+.side h3{font:800 1rem var(--display);margin-bottom:10px;color:var(--c)}
+.wins{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.win{background:var(--hi);color:var(--ink);padding:6px 12px;border-radius:6px;font-size:.98rem}
+.win b{font:800 1.15rem var(--display)}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.tools span,.chips span{padding:4px 11px;border-radius:6px;background:color-mix(in srgb,var(--c) 9%,white);border:1px solid color-mix(in srgb,var(--c) 30%,white);font:600 .86rem var(--display)}
+
+/* skills */
+.skills{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:36px 0 40px;--c:var(--sk)}
+.skills h2{font-size:clamp(1.8rem,6vw,2.8rem);font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
+.sk-note{display:flex;align-items:center;gap:8px;color:var(--muted);margin:-8px 0 18px;font-size:.95rem}
+.keyswatch{width:14px;height:14px;border-radius:4px;background:var(--hi);border:1px solid #E3C700;display:inline-block}
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 36px}
+.sgrid h3{font:800 .95rem var(--display);color:var(--sk);margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{transition:opacity .2s,background-color .2s}
+.chips span.k{background:var(--hi);border-color:#E3C700}
+body.lens .chips span[data-s].hit{background:var(--sk);color:#fff;border-color:var(--sk)}
+
+/* projects */
+.res-band{background:var(--res);color:#fff;padding:40px 0 44px}
+.res-band h2{font-size:clamp(2.2rem,8vw,4rem);font-weight:800;letter-spacing:-.03em;line-height:1}
+.res-band .lead{margin-top:12px;color:#d9d3ee;max-width:36em}
+.ptabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px}
+.ptab{display:flex;flex-direction:column;gap:3px;text-align:left;padding:14px 16px;border-radius:12px;border:2px solid rgba(255,255,255,.28);background:rgba(255,255,255,.07);color:#fff;cursor:pointer;transition:background-color .2s,opacity .2s}
+.ptab b{font:800 1.05rem var(--display)}
+.ptab span{font-size:.9rem;opacity:.85}
+.ptab:hover{background:rgba(255,255,255,.16)}
+.ptab[aria-selected="true"]{background:#fff;color:var(--ink);border-color:var(--hi);box-shadow:0 4px 0 var(--hi)}
+body.lens .ptab.hit:not([aria-selected="true"]){background:var(--hi);color:var(--ink)}
+.panel{margin-top:18px;background:#fff;color:var(--ink);border-radius:12px;overflow:hidden;border:3px solid var(--hi)}
+.phead{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 20px;padding:16px 18px;background:var(--paper);border-bottom:1px solid var(--line)}
+.pinfo{flex:1 1 320px;min-width:0}
+.pinfo strong{font:800 1.25rem var(--display)}
+.pinfo p{margin-top:4px;color:var(--muted);max-width:46em}
+.pinfo .chips{margin-top:10px;--c:var(--vn)}
+.pacts{display:flex;flex-wrap:wrap;gap:8px}
+.pacts a{padding:9px 16px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:600 .95rem var(--display)}
+.pacts a:hover{background:var(--vn)}
+.pacts a.alt{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.pacts a.alt:hover{background:var(--hi);color:var(--ink)}
+.pacts a[hidden]{display:none}
+.pacts a{min-height:44px;display:inline-flex;align-items:center}
+.panel iframe{display:block;width:100%;height:min(80vh,760px);border:0;background:#fff}
+.panel iframe[hidden]{display:none}
+.pnone{padding:26px 20px;color:var(--muted);max-width:46em}
+.pnone[hidden]{display:none}
+.plinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.plinks a{padding:9px 16px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:600 .95rem var(--display)}
+.plinks a.alt{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.plinks a:hover{background:var(--vn);color:#fff}
+.plinks a.alt:hover{background:var(--hi);color:var(--ink)}
+.pnone h4{font:800 1.1rem var(--display);color:var(--ink);margin-bottom:8px}
+.pnone li{padding:6px 0 6px 18px;position:relative}
+.pnone li::before{content:"";position:absolute;left:0;top:.85em;width:7px;height:7px;border-radius:2px;background:var(--vn)}
+.edu{margin-top:26px;color:#d9d3ee}
+.edu b{color:#fff}
+
+.contact{background:var(--hi);padding:44px 0 56px}
+.contact h2{font-size:clamp(1.6rem,5vw,2.6rem);font-weight:800}
+.contact a{display:inline-block;margin-top:14px;font:800 clamp(1.3rem,5.6vw,3rem) var(--display);letter-spacing:-.02em;overflow-wrap:anywhere}
+
+@media (max-width:820px){
+  .cols,.sgrid,.intro{grid-template-columns:minmax(0,1fr)}
+  .tl-axis{margin-left:92px}
+  .tl-row{grid-template-columns:92px minmax(0,1fr)}
+  .tl-name{font-size:.84rem}
+  .ptabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<nav class="ribbon" aria-label="Sections">
+  <div class="rail" id="rail">
+    <a href="#skills" style="--c:var(--sk)"><i></i>Skills<span class="n"></span></a>
+    <a href="#viral-nation" style="--c:var(--vn)"><i></i>Viral Nation<span class="n"></span></a>
+    <a href="#edelman" style="--c:var(--ed)"><i></i>Edelman<span class="n"></span></a>
+    <a href="#bidly" style="--c:var(--bd)"><i></i>Bidly<span class="n"></span></a>
+    <a href="#uottawa" style="--c:var(--uo)"><i></i>University of Ottawa<span class="n"></span></a>
+    <a href="#agb" style="--c:var(--agb)"><i></i>AGB Lawyers<span class="n"></span></a>
+    <a href="#edms" style="--c:var(--edms)"><i></i>EDMS<span class="n"></span></a>
+    <a href="#projects" style="--c:var(--res)"><i></i>Projects<span class="n"></span></a>
+  </div>
+</nav>
+
+<header class="hero"><div class="wrap">
+  <p class="hi">Hi, my name is</p>
+  <h1>Jenet Ghumman.</h1>
+  <p class="tag">I'm a data and software engineer based in Toronto.</p>
+
+  <div class="intro">
+    <article class="icard">
+      <h2>My experience</h2>
+      <p>5+ years across data engineering, analytics and applied machine learning. I build Python and SQL pipelines with validation built in, LLM-powered workflows, ranking and scoring models, and the apps and dashboards people use.</p>
+      <ul class="now">
+        <li><b>Now:</b> consultant at Viral Nation, building AI-enabled products and client dashboards.</li>
+        <li><b>Before:</b> Edelman (NLP and GPT media intelligence), Bidly (ML forecasting), University of Ottawa (data pipelines), AGB Lawyers (billing analytics) and EDMS (healthcare clinic data).</li>
+      </ul>
+    </article>
+    <article class="icard">
+      <h2>My education</h2>
+      <p><b>Honours BSc in Computer Science</b>, minor in Economics, University of Ottawa.</p>
+      <p>Honours research on Frugal AI for Climate Change: benchmarking models for accuracy, compute efficiency and emissions. It became the Green Model Picker in my projects.</p>
+      <p class="proj">Latest project: <a href="#projects">Opal, a privacy-first patient and physician portal</a>.</p>
+    </article>
+  </div>
+
+  <h2 class="h2s">Where I've worked</h2>
+  <div class="tl" role="group" aria-label="Career timeline, 2021 to 2026">
+      <div class="tl-axis" aria-hidden="true"><span style="left:0.00%">2021</span><span style="left:16.67%">2022</span><span style="left:33.33%">2023</span><span style="left:50.00%">2024</span><span style="left:66.67%">2025</span><span style="left:83.33%">2026</span></div>
+      <div class="tl-row" style="--c:var(--vn)"><a class="tl-name" href="#viral-nation">Viral Nation</a><div class="tl-track"><a class="tl-bar" href="#viral-nation" style="left:81.94%;width:16.67%" title="Viral Nation: Dec 2025 to present" aria-label="Viral Nation: Dec 2025 to present"></a></div></div>
+      <div class="tl-row" style="--c:var(--ed)"><a class="tl-name" href="#edelman">Edelman</a><div class="tl-track"><a class="tl-bar" href="#edelman" style="left:70.83%;width:23.61%" title="Edelman: Analyst, Apr 2025 to Aug 2026" aria-label="Edelman: Analyst, Apr 2025 to Aug 2026"></a><a class="tl-bar" href="#edelman" style="left:55.56%;width:5.56%" title="Edelman: Intern, May to Aug 2024" aria-label="Edelman: Intern, May to Aug 2024"></a></div></div>
+      <div class="tl-row" style="--c:var(--bd)"><a class="tl-name" href="#bidly">Bidly</a><div class="tl-track"><a class="tl-bar" href="#bidly" style="left:63.89%;width:8.33%" title="Bidly: Nov 2024 to Apr 2025" aria-label="Bidly: Nov 2024 to Apr 2025"></a></div></div>
+      <div class="tl-row" style="--c:var(--uo)"><a class="tl-name" href="#uottawa">U Ottawa</a><div class="tl-track"><a class="tl-bar" href="#uottawa" style="left:58.33%;width:13.89%" title="U Ottawa: Jul 2024 to Apr 2025" aria-label="U Ottawa: Jul 2024 to Apr 2025"></a></div></div>
+      <div class="tl-row" style="--c:var(--agb)"><a class="tl-name" href="#agb">AGB Lawyers</a><div class="tl-track"><a class="tl-bar" href="#agb" style="left:41.67%;width:30.56%" title="AGB Lawyers: Jul 2023 to Apr 2025" aria-label="AGB Lawyers: Jul 2023 to Apr 2025"></a></div></div>
+      <div class="tl-row" style="--c:var(--edms)"><a class="tl-name" href="#edms">EDMS</a><div class="tl-track"><a class="tl-bar" href="#edms" style="left:4.17%;width:29.17%" title="EDMS: Apr 2021 to Dec 2022" aria-label="EDMS: Apr 2021 to Dec 2022"></a></div></div>
+    </div>
+
+  <section class="explore" aria-labelledby="exh">
+    <h2 id="exh">Explore my work</h2>
+    <p class="exs">Pick a role, a field or a skill and the page highlights the work behind it.</p>
+    <p class="gl">Role</p>
+    <div class="lens roles" id="roles" role="group" aria-label="Role filter">
+    <button type="button" data-skill="r-de" data-match="pipelines sql warehouse quality" data-label="Data engineering" aria-pressed="false">Data engineer <span class="ct"></span></button>
+    <button type="button" data-skill="r-swe" data-match="python dashboards cicd" data-label="Software engineering" aria-pressed="false">Software engineer <span class="ct"></span></button>
+    <button type="button" data-skill="r-ml" data-match="ml llm" data-label="ML engineering" aria-pressed="false">ML engineer <span class="ct"></span></button>
+  </div>
+    <p class="gl">Field</p>
+    <div class="lens fields" id="fields" role="group" aria-label="Field filter">
+    <button type="button" data-field="healthcare" data-label="Healthcare" aria-pressed="false">Healthcare <span class="ct"></span></button>
+    <button type="button" data-field="marketing" data-label="Marketing and media" aria-pressed="false">Marketing and media <span class="ct"></span></button>
+    <button type="button" data-field="comms" data-label="PR and communications" aria-pressed="false">PR and communications <span class="ct"></span></button>
+    <button type="button" data-field="finance" data-label="Finance and billing" aria-pressed="false">Finance and billing <span class="ct"></span></button>
+    <button type="button" data-field="legal" data-label="Legal" aria-pressed="false">Legal <span class="ct"></span></button>
+    <button type="button" data-field="construction" data-label="Construction" aria-pressed="false">Construction <span class="ct"></span></button>
+    <button type="button" data-field="education" data-label="Education and research" aria-pressed="false">Education and research <span class="ct"></span></button>
+  </div>
+    <p class="gl">Skill</p>
+    <div class="lens" id="lens" role="group" aria-label="Skill filter">
+    <button type="button" data-skill="python" data-label="Python" aria-pressed="false">Python <span class="ct"></span></button>
+    <button type="button" data-skill="sql" data-label="SQL" aria-pressed="false">SQL <span class="ct"></span></button>
+    <button type="button" data-skill="pipelines" data-label="Pipelines and ETL" aria-pressed="false">Pipelines and ETL <span class="ct"></span></button>
+    <button type="button" data-skill="warehouse" data-label="Warehouses" aria-pressed="false">Snowflake and warehouses <span class="ct"></span></button>
+    <button type="button" data-skill="llm" data-label="LLMs" aria-pressed="false">LLMs <span class="ct"></span></button>
+    <button type="button" data-skill="ml" data-label="ML and NLP" aria-pressed="false">ML and NLP <span class="ct"></span></button>
+    <button type="button" data-skill="dashboards" data-label="Dashboards and apps" aria-pressed="false">Dashboards and apps <span class="ct"></span></button>
+    <button type="button" data-skill="quality" data-label="Data validation" aria-pressed="false">Data validation <span class="ct"></span></button>
+    <button type="button" data-skill="healthcare" data-label="Healthcare data" aria-pressed="false">Healthcare data <span class="ct"></span></button>
+    <button type="button" data-skill="cicd" data-label="CI/CD and testing" aria-pressed="false">CI/CD and testing <span class="ct"></span></button>
+    <button type="button" data-skill="wf" data-label="Workflow automation" aria-pressed="false">Workflow automation <span class="ct"></span></button>
+    <button type="button" data-skill="api" data-label="Integrations and data systems" aria-pressed="false">Integrations and data systems <span class="ct"></span></button>
+    <button type="button" data-skill="client" data-label="Stakeholder communication" aria-pressed="false">Stakeholder communication <span class="ct"></span></button>
+    <button type="button" data-skill="docs" data-label="Documentation" aria-pressed="false">Documentation <span class="ct"></span></button>
+  </div>
+    <p class="readout" id="readout" aria-live="polite">Showing everything. Highlighted items are the ones to read first.</p>
+  </section>
+</div></header>
+
+<main>
+
+<section class="co skills" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="sk-note"><span class="keyswatch"></span>Highlighted skills are the ones I use most day to day.</p>
+    <div class="sgrid">
+      <div><h3>Languages</h3><div class="chips">
+        <span class="k" data-s="python">Python</span><span class="k" data-s="sql">SQL</span><span>Go</span><span>Java</span><span>C</span><span>R</span><span class="k">JavaScript</span></div></div>
+      <div><h3>Data and infrastructure</h3><div class="chips">
+        <span class="k" data-s="warehouse">Snowflake</span><span data-s="warehouse">BigQuery</span><span data-s="warehouse">Spark</span><span data-s="warehouse">Databricks</span><span class="k" data-s="pipelines wf">Airflow</span><span data-s="pipelines">Kafka</span><span class="k">AWS</span><span class="k">AWS Lambda</span><span class="k">API Gateway</span><span>S3</span><span>SageMaker</span><span class="k">Docker</span><span>Kubernetes</span></div></div>
+      <div><h3>Software and delivery</h3><div class="chips">
+        <span class="k" data-s="cicd">GitHub Actions (CI/CD)</span><span class="k" data-s="dashboards python api">FastAPI</span><span class="k" data-s="dashboards python api">Flask</span><span data-s="dashboards python">Streamlit</span><span data-s="dashboards">Power BI</span><span data-s="dashboards">Tableau</span><span data-s="dashboards">Sigma</span></div></div>
+      <div><h3>ML and AI</h3><div class="chips">
+        <span class="k" data-s="llm">GPT and Claude APIs</span><span data-s="ml">PyTorch</span><span data-s="ml">TensorFlow</span><span data-s="ml">scikit-learn</span><span data-s="ml">Hugging Face</span><span data-s="ml">BERT, DistilBERT, DeBERTa</span><span data-s="ml">XGBoost, LightGBM</span><span data-s="ml">Time-series forecasting</span><span data-s="ml">Learning-to-rank</span><span data-s="ml">NER and clustering</span><span data-s="ml">Distillation, pruning, quantization</span><span data-s="ml">CodeCarbon</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Viral Nation -->
+<section class="co" id="viral-nation" data-f="marketing" style="--c:var(--vn)">
+  <div class="band"><div class="wrap">
+    <h2>Viral Nation</h2>
+    <p class="role">Business Intelligence Analyst and Solutions Architect</p>
+    <p class="when">Consultant, Dec 2025 to present</p>
+    <p class="blurb">I build the pipelines, ranking engines and client dashboards for creator marketing, from a campaign brief to a delivered tool.</p>
+  </div></div>
+  <div class="body"><div class="cols">
+    <div>
+      <p class="sub">AI products</p>
+      <ul class="built">
+        <li class="k" data-s="llm warehouse api"><b>Architected AI-enabled products</b> on Claude and GPT models, connected to BigQuery and Snowflake, to coordinate creator selection, matching and ranking against campaign briefs.</li>
+        <li class="k" data-s="ml python"><b>Built Creator Match Studio</b>, an NLP matching and ranking engine with Excel and CSV ingestion, hard constraint handling such as minimum thresholds, and explainable scoring that turns campaign briefs into ranked shortlists.</li>
+      </ul>
+      <p class="sub">Pipelines and workflows</p>
+      <ul class="built">
+        <li class="k" data-s="python sql pipelines quality"><b>Built pre-sales data pipelines</b> in Python and SQL that clean, group and analyse incoming data, with validation steps and human review points.</li>
+        <li class="k" data-s="pipelines quality wf api"><b>Designed automated RFP workflows</b> that route requests, retrieve and validate inputs and publish structured outputs, with traceable results.</li>
+      </ul>
+      <p class="sub">Delivery and communication</p>
+      <ul class="built">
+        <li data-s="dashboards python">Shipped Streamlit apps and Sigma dashboards through GitHub.</li>
+        <li data-s="client">Owned work from requirements to delivery and explained technical tradeoffs to non-technical stakeholders.</li>
+      </ul>
+    </div>
+    <aside class="side">
+<h3>Field context</h3><div class="tools"><span>Creator marketing</span><span>Campaign briefs</span><span>Client dashboards</span><span>Pre-sales analytics</span></div><h3 style="margin-top:18px">Tools</h3><div class="tools"><span>Python</span><span>SQL</span><span>Claude</span><span>GPT</span><span>BigQuery</span><span>Snowflake</span><span>Streamlit</span><span>Sigma</span><span>GitHub</span></div>
+    </aside>
+  </div></div>
+</section>
+
+
+<!-- Edelman -->
+<section class="co" id="edelman" data-f="comms" style="--c:var(--ed)">
+  <div class="band"><div class="wrap">
+    <h2>Edelman</h2>
+    <p class="role">Human Intelligence Analyst</p>
+    <p class="when">Apr 2025 to Aug 2026, and AI Technical Intern, May to Aug 2024</p>
+    <p class="blurb">NLP and GPT workflows that turn media coverage into signals teams can act on.</p>
+  </div></div>
+  <div class="body"><div class="cols">
+    <div>
+      <p class="sub">Human Intelligence Analyst</p>
+      <ul class="built">
+        <li class="k" data-s="llm ml pipelines wf"><b>Built LLM-powered pipelines</b> for sentiment, tone and narrative classification over large media datasets. Fine-tuned GPT models for message alignment, cutting manual monitoring effort by 40%.</li>
+        <li class="k" data-s="ml python"><b>Built Two Signal</b>, an AI media-intelligence tool that structures unstructured articles, classifies sentiment, detects narrative themes, scores risk and generates response recommendations.</li>
+        <li data-s="ml">Built Transformer- and BERT-based NLP workflows for social-media sentiment and narrative classification.</li>
+      </ul>
+      <p class="sub">Reporting and quality</p>
+      <ul class="built">
+        <li data-s="dashboards quality">Did data QA and built Power BI, Tableau and Talkwalker reporting on top of the pipelines for consistent monitoring and senior stakeholder review.</li>
+        <li data-s="client docs">Documented methodologies and communicated model results and limitations to client and executive audiences.</li>
+      </ul>
+      <p class="sub">AI Technical Intern, Data and ML Engineering</p>
+      <ul class="built">
+        <li data-s="cicd docs">Contributed to CI/CD workflows through testing, documentation and bug fixes.</li>
+        <li data-s="ml quality">Applied named entity recognition and clustering to identify reputational risks and competitors, and ran data QA and validation to keep datasets accurate and consistent.</li>
+      </ul>
+    </div>
+    <aside class="side">
+<div class="wins"><span class="win"><b>40%</b> less manual monitoring effort</span></div><h3>Field context</h3><div class="tools"><span>Media monitoring</span><span>Reputation risk</span><span>Narrative analysis</span><span>Executive reporting</span></div><h3 style="margin-top:18px">Tools</h3><div class="tools"><span>GPT fine-tuning</span><span>BERT and Transformers</span><span>NER</span><span>Clustering</span><span>Power BI</span><span>Tableau</span><span>Talkwalker</span><span>CI/CD</span></div>
+    </aside>
+  </div></div>
+</section>
+
+
+<!-- Bidly -->
+<section class="co" id="bidly" data-f="construction finance" style="--c:var(--bd)">
+  <div class="band"><div class="wrap">
+    <h2>Bidly</h2>
+    <p class="role">AI/ML Developer</p>
+    <p class="when">Contract, Nov 2024 to Apr 2025</p>
+    <p class="blurb">Models that read construction paperwork and forecast project risk.</p>
+  </div></div>
+  <div class="body"><div class="cols">
+    <div>
+      <p class="sub">Forecasting and risk</p>
+      <ul class="built">
+        <li class="k" data-s="ml"><b>Built ML financial risk and time-series forecasting models</b> for contractor performance and budget reliability. Improved forecast accuracy by 18% and cut compute costs by 25% through model optimization.</li>
+      </ul>
+      <p class="sub">Document understanding</p>
+      <ul class="built">
+        <li data-s="ml">Built image-to-text extraction and multimodal classification workflows to interpret construction contracts, building documents and project imagery.</li>
+        <li data-s="ml">Explored text-to-image applications for construction content.</li>
+      </ul>
+      <p class="sub">Communication</p>
+      <ul class="built">
+        <li data-s="client docs">Documented model logic and limitations and presented scenario simulations to senior decision-makers.</li>
+      </ul>
+    </div>
+    <aside class="side">
+<div class="wins"><span class="win"><b>18%</b> better forecast accuracy</span><span class="win"><b>25%</b> lower compute cost</span></div><h3>Field context</h3><div class="tools"><span>Construction budgets</span><span>Contractor performance</span><span>Financial risk</span><span>Contracts and drawings</span></div><h3 style="margin-top:18px">Tools</h3><div class="tools"><span>Time-series forecasting</span><span>Multimodal classification</span><span>Image-to-text</span><span>Model optimization</span></div>
+    </aside>
+  </div></div>
+</section>
+
+
+<!-- University of Ottawa -->
+<section class="co" id="uottawa" data-f="education" style="--c:var(--uo)">
+  <div class="band"><div class="wrap">
+    <h2>University of Ottawa</h2>
+    <p class="role">Database Specialist</p>
+    <p class="when">Contract, Jul 2024 to Apr 2025</p>
+    <p class="blurb">Reliable data pipelines for research and funding datasets.</p>
+  </div></div>
+  <div class="body"><div class="cols">
+    <div>
+      <p class="sub">Data foundation</p>
+      <ul class="built">
+        <li class="k" data-s="pipelines quality api"><b>Designed ETL and validation pipelines</b> consolidating research and funding data across academic units.</li>
+      </ul>
+      <p class="sub">Analysis on top</p>
+      <ul class="built">
+        <li data-s="ml">Developed predictive scoring models to support funding allocation decisions.</li>
+        <li data-s="ml">Built NLP summaries of research data to support funding allocation decisions.</li>
+      </ul>
+    </div>
+    <aside class="side">
+<h3>Field context</h3><div class="tools"><span>Research data</span><span>Funding data</span><span>Academic units</span></div><h3 style="margin-top:18px">Tools</h3><div class="tools"><span>ETL</span><span>Validation</span><span>Predictive scoring</span><span>NLP</span></div>
+    </aside>
+  </div></div>
+</section>
+
+
+<!-- AGB Lawyers -->
+<section class="co" id="agb" data-f="legal finance" style="--c:var(--agb)">
+  <div class="band"><div class="wrap">
+    <h2>AGB Lawyers</h2>
+    <p class="role">Legal Data Analyst</p>
+    <p class="when">Jul 2023 to Apr 2025</p>
+    <p class="blurb">Billing analytics and compliance dashboards at a law firm.</p>
+  </div></div>
+  <div class="body"><div class="cols">
+    <div>
+      <p class="sub">Analytics and monitoring</p>
+      <ul class="built">
+        <li class="k" data-s="ml"><b>Built anomaly-detection and billing analytics models</b> to flag irregular financial patterns for review.</li>
+        <li data-s="dashboards">Built automated compliance dashboards for revenue monitoring and audit readiness.</li>
+      </ul>
+      <p class="sub">Data governance</p>
+      <ul class="built">
+        <li data-s="pipelines api">Supported migration of firm records to a governed SharePoint environment.</li>
+      </ul>
+    </div>
+    <aside class="side">
+<h3>Field context</h3><div class="tools"><span>Law firm billing</span><span>Revenue monitoring</span><span>Audit readiness</span><span>Records governance</span></div><h3 style="margin-top:18px">Tools</h3><div class="tools"><span>Anomaly detection</span><span>Dashboards</span><span>SharePoint</span></div>
+    </aside>
+  </div></div>
+</section>
+
+
+<!-- EDMS -->
+<section class="co" id="edms" data-f="healthcare finance" style="--c:var(--edms)">
+  <div class="band"><div class="wrap">
+    <h2>EDMS</h2>
+    <p class="role">Data Analyst and Data Engineer</p>
+    <p class="when">Apr 2021 to Dec 2022</p>
+    <p class="blurb">Healthcare clinic data, from warehouse to dashboard: one source of truth for billing, revenue and operations across multiple clinic networks.</p>
+  </div></div>
+  <div class="body"><div class="cols">
+    <div>
+      <p class="sub">Data foundation</p>
+      <ul class="built">
+        <li class="k" data-s="sql warehouse healthcare api"><b>Designed a SQL data warehouse</b> centralizing financial and operational records across multiple clinic networks, so each network could be reported on consistently instead of through separate records.</li>
+        <li data-s="pipelines healthcare api">Brought clinic financial and operational data together for consolidated reporting across healthcare providers.</li>
+      </ul>
+      <p class="sub">Data quality</p>
+      <ul class="built">
+        <li class="k" data-s="python quality healthcare"><b>Automated Python validation scripts</b> that checked clinic data before it reached reports, reducing reporting errors by 40%.</li>
+      </ul>
+      <p class="sub">Forecasting and reporting</p>
+      <ul class="built">
+        <li data-s="ml healthcare">Built time-series forecasts of billing and revenue for clinic operations.</li>
+        <li data-s="dashboards healthcare">Built real-time Power BI dashboards to support clinic operations and financial reporting.</li>
+      </ul>
+    </div>
+    <aside class="side">
+      <div class="wins"><span class="win"><b>40%</b> fewer reporting errors</span></div>
+      <h3>Healthcare context</h3>
+      <div class="tools"><span>Multiple clinic networks</span><span>Billing data</span><span>Revenue data</span><span>Operational records</span><span>Reporting accuracy</span></div>
+      <h3 style="margin-top:18px">Tools</h3>
+      <div class="tools"><span>SQL</span><span>Python</span><span>Power BI</span><span>Time-series forecasting</span><span>Data validation</span></div>
+    </aside>
+  </div></div>
+</section>
+
+<!-- Projects -->
+<section class="co" id="projects" data-f="education" style="--c:var(--res)">
+  <div class="res-band"><div class="wrap">
+    <h2>Projects</h2>
+    <p class="lead">Pick a project and it runs right here. All use synthetic or sample data only.</p>
+    <div class="ptabs" id="ptabs" role="tablist" aria-label="Projects">
+      <button type="button" class="ptab" role="tab" id="pt-0" data-i="0" aria-selected="true" aria-controls="pview" data-s="python cicd healthcare quality dashboards wf api docs" data-f="healthcare"><b>Opal</b><span>Patient and physician portal</span></button>
+      <button type="button" class="ptab" role="tab" id="pt-1" data-i="1" aria-selected="false" aria-controls="pview" data-s="ml python" data-f="marketing"><b>Creator Match Studio</b><span>Rank creators against a brief</span></button>
+      <button type="button" class="ptab" role="tab" id="pt-2" data-i="2" aria-selected="false" aria-controls="pview" data-s="ml python" data-f="comms"><b>Two Signal</b><span>PR intelligence engine</span></button>
+      <button type="button" class="ptab" role="tab" id="pt-3" data-i="3" aria-selected="false" aria-controls="pview" data-s="ml python cicd" data-f="education climate"><b>Frugal Bench</b><span>Green model picker</span></button>
+    </div>
+
+    <div class="panel" id="pview" role="tabpanel" aria-labelledby="pt-0">
+      <div class="phead">
+        <div class="pinfo"><strong id="ptitle"></strong><p id="pdesc"></p><div class="chips" id="pchips"></div></div>
+        <div class="pacts"><a id="pfull" href="#" target="_blank" rel="noopener">Open full screen</a><a id="plive" class="alt" href="#" target="_blank" rel="noopener">Live site</a><a id="pgh" class="alt" href="#" target="_blank" rel="noopener">Code on GitHub</a></div>
+      </div>
+      <iframe id="pframe" title="Live project demo"></iframe>
+      <div class="pnone" id="pnone" hidden></div>
+    </div>
+
+    <p class="edu"><b>Research:</b> Frugal AI for Climate Change (University of Ottawa honours research with Serena Iyoha, supervised by Prof. Changjian Shui). Benchmarked TF-IDF, SVM, gradient boosting and Transformer models (BERT, DistilBERT, DeBERTa), and evaluated knowledge distillation, pruning, quantization and NLI fine-tuning for accuracy, compute efficiency and emissions using CodeCarbon.</p>
+    <p class="edu"><b>Education:</b> Honours BSc in Computer Science with a minor in Economics, University of Ottawa.</p>
+  </div></div>
+</section>
+
+</main>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Say hello</h2>
+    <a href="mailto:Jenet.ghumman@gmail.com">Jenet.ghumman@gmail.com</a>
+  </div>
+</section>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* role, field and skill lens */
+  var chips=[].slice.call(document.querySelectorAll('#roles button,#fields button,#lens button'));
+  var items=[].slice.call(document.querySelectorAll('[data-s]'));
+  var sections=[].slice.call(document.querySelectorAll('.co'));
+  var readout=document.getElementById('readout');
+  var base='Showing everything. Highlighted items are the ones to read first.';
+  var MAP={};
+  function key(b){return b.getAttribute('data-field')?'f:'+b.getAttribute('data-field'):b.getAttribute('data-skill')}
+  chips.forEach(function(b){if(!b.getAttribute('data-field'))MAP[key(b)]=(b.getAttribute('data-match')||b.getAttribute('data-skill')).split(' ')});
+  function fieldsOf(el){
+    var own=el.getAttribute('data-f'),sec=el.closest('[data-f]'),t=' '+(own||'')+' '+(sec&&sec!==el?sec.getAttribute('data-f'):'')+' ';
+    return t;
+  }
+  function has(el,k){
+    if(k.indexOf('f:')===0)return !el.closest('.skills')&&fieldsOf(el).indexOf(' '+k.slice(2)+' ')>-1;
+    var t=' '+el.getAttribute('data-s')+' ';return (MAP[k]||[k]).some(function(x){return t.indexOf(' '+x+' ')>-1});
+  }
+  chips.forEach(function(b){
+    var k=key(b);
+    b.querySelector('.ct').textContent=items.filter(function(e){return has(e,k)&&!e.closest('.skills')}).length;
+  });
+  function apply(k,label){
+    document.body.classList.toggle('lens',!!k);
+    document.body.classList.toggle('lens-f',!!k&&k.indexOf('f:')===0);
+    chips.forEach(function(b){b.setAttribute('aria-pressed',String(key(b)===k))});
+    items.forEach(function(el){el.classList.toggle('hit',!!k&&has(el,k))});
+    var total=0,places=0;
+    sections.forEach(function(sec){
+      var n=k?sec.querySelectorAll('[data-s].hit').length:0;
+      sec.classList.toggle('quiet',!!k&&n===0);
+      var link=document.querySelector('.rail a[href="#'+sec.id+'"]');
+      if(link){link.classList.toggle('quiet',!!k&&n===0);link.querySelector('.n').textContent=n}
+      if(!sec.classList.contains('skills')){total+=n;if(n)places++}
+    });
+    readout.textContent=k?(label+': '+total+(total===1?' item':' items')+' across '+places+(places===1?' section':' sections')+'. Tap it again to clear.'):base;
+  }
+  chips.forEach(function(b){b.addEventListener('click',function(){
+    var k=key(b);apply(b.getAttribute('aria-pressed')==='true'?null:k,b.getAttribute('data-label'));
+  })});
+
+  /* ribbon scroll-spy */
+  var rail=document.getElementById('rail');
+  var links=[].slice.call(rail.querySelectorAll('a'));
+  function setCurrent(id){
+    links.forEach(function(a){
+      var on=a.getAttribute('href')==='#'+id;
+      a.setAttribute('aria-current',on?'true':'false');
+      if(on){rail.scrollTo({left:Math.max(0,a.offsetLeft-(rail.clientWidth-a.offsetWidth)/2),behavior:reduce?'auto':'smooth'})}
+    });
+  }
+  if('IntersectionObserver' in window){
+    var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setCurrent(e.target.id)})},{rootMargin:'-30% 0px -60% 0px'});
+    sections.forEach(function(s){spy.observe(s)});
+  }
+
+  /* projects: tabs that show the demo straight away */
+  var PROJ=[
+    {t:'Opal: patient and physician portal',d:'A portal for sharing medical imaging and coordinating care, built around privacy. Physicians open a chart only with a stated reason, access expires after 15 minutes, patients decide which studies and notes are released, and every access goes into an append-only log. Versioned automations support approval gates and retries, and it imports synthetic FHIR patients and previews DICOM images. Use the switcher at the bottom of the demo to move between patient, physician and medical board reviewer.',u:'demos/opal/index.html',live:'https://jenetghumman-gif.github.io/Opal-Medical/',g:'https://github.com/jenetghumman-gif/Opal-Medical',c:['Python','FastAPI','SQLite','Merkle-tree receipts','GitHub Actions CI']},
+    {t:'Creator Match Studio',d:'Paste creator profiles and a campaign brief, set hard criteria, and get a ranked shortlist with match scores and the reasons behind them. Press Load Sample, then Match Creators.',u:'demos/creator-match/index.html',live:'https://jenetghumman-gif.github.io/Creator-match-studio/',g:'https://github.com/jenetghumman-gif/Creator-match-studio',c:['NLP','Ranking','Constraints']},
+    {t:'Two Signal: PR Intelligence Engine',d:'Paste a press mention or article to get sentiment, reputation risk, response urgency, key signals and a drafted response. Press Load sample, then Analyze.',u:'demos/signal/index.html',live:'https://jenetghumman-gif.github.io/Signal/',g:'https://github.com/jenetghumman-gif/Signal',c:['NLP','Sentiment','Risk scoring']},
+    {t:'Frugal Bench: Green Model Picker',d:'Upload a labeled text sheet. It benchmarks classic models on accuracy and estimated CO2 in your browser, recommends the cheapest one that meets your target, and suggests Hugging Face models to try next. Built from my honours research. Press Use example data to see it work.',u:'demos/frugal-bench/index.html',live:'https://jenetghumman-gif.github.io/frugal-bench/',g:'https://github.com/jenetghumman-gif/frugal-bench',c:['scikit-learn','CodeCarbon','Hugging Face','pytest and CI']}
+  ];
+  var tabs=[].slice.call(document.querySelectorAll('.ptab')),pf=document.getElementById('pframe'),pn=document.getElementById('pnone'),loaded=false,cur=0;
+  function show(i,load){
+    cur=i;var p=PROJ[i];
+    tabs.forEach(function(b,j){b.setAttribute('aria-selected',String(j===i));b.tabIndex=j===i?0:-1});
+    document.getElementById('pview').setAttribute('aria-labelledby','pt-'+i);
+    document.getElementById('ptitle').textContent=p.t;
+    document.getElementById('pdesc').textContent=p.d;
+    var ch=document.getElementById('pchips');ch.textContent='';p.c.forEach(function(x){var e=document.createElement('span');e.textContent=x;ch.appendChild(e)});
+    var lv=document.getElementById('plive');lv.hidden=!p.live;if(p.live)lv.href=p.live;
+    var f=document.getElementById('pfull');f.hidden=!(p.u||p.full);if(p.u||p.full){f.href=p.u||p.full;f.textContent=p.u?'Open full screen':'Open live demo'}
+    var g=document.getElementById('pgh');g.hidden=!p.g;if(p.g)g.href=p.g;
+    if(p.u){pn.hidden=true;pf.hidden=false;if(load){pf.setAttribute('src',p.u);loaded=true}}
+    else{pf.hidden=true;pf.removeAttribute('src');pn.hidden=false;pn.innerHTML='<h4>What it does</h4><ul>'+p.n.map(function(x){return '<li></li>'}).join('')+'</ul>'+(p.l?'<div class="plinks"></div>':'');[].slice.call(pn.querySelectorAll('li')).forEach(function(li,k){li.textContent=p.n[k]});
+      if(p.l){var pl=pn.querySelector('.plinks');p.l.forEach(function(x,k){var a=document.createElement('a');a.textContent=x[0];a.href=x[1];a.target='_blank';a.rel='noopener';if(k>2)a.className='alt';pl.appendChild(a)})}}
+  }
+  tabs.forEach(function(b,i){
+    b.addEventListener('click',function(){show(i,true)});
+    b.addEventListener('keydown',function(e){
+      var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!n)return;
+      var k=(i+n+tabs.length)%tabs.length;show(k,true);tabs[k].focus();e.preventDefault();
+    });
+  });
+  show(0,false);
+  var ps=document.getElementById('projects');
+  function loadFirst(){if(!loaded&&PROJ[cur].u){pf.setAttribute('src',PROJ[cur].u);loaded=true}}
+  if('IntersectionObserver' in window){
+    var lo=new IntersectionObserver(function(es){if(es[0].isIntersecting){loadFirst();lo.disconnect()}},{rootMargin:'700px 0px'});
+    lo.observe(ps);
+  }else loadFirst();
+})();
+</script>
+</body>
+</html>
