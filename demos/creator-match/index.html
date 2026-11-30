@@ -1148,8 +1148,8 @@
     function parseFollowerRule(brief) {
       const lower = normalize(brief);
       const countPatterns = [
-        /(\d+)\s+(?:creators?|influencers?|profiles?)\s+(?:with|over|above|at least|minimum|min\.?)\s+([\d,.]+)\s*([km])?\s*(?:followers|following)?/i,
-        /(?:need|want|select|shortlist)\s+(\d+)\s+(?:creators?|influencers?|profiles?).{0,40}?(?:over|above|at least|minimum|min\.?)\s+([\d,.]+)\s*([km])?\s*(?:followers|following)?/i
+        /(\d+)\s+(?:creators?|influencers?|profiles?)\s+(?:with|over|above|at least|minimum|min\.?)\s+(\d[\d,.]*)\s*([km])?\s*(?:followers|following)?/i,
+        /(?:need|want|select|shortlist)\s+(\d+)\s+(?:creators?|influencers?|profiles?).{0,40}?(?:over|above|at least|minimum|min\.?)\s+(\d[\d,.]*)\s*([km])?\s*(?:followers|following)?/i
       ];
 
       let requiredCount = null;
@@ -1166,9 +1166,9 @@
 
       if (!minFollowers) {
         const minPatterns = [
-          /(?:over|above|at least|minimum|min\.?)\s+([\d,.]+)\s*([km])?\s*(?:followers|following)/i,
-          /([\d,.]+)\s*([km])\+?\s*(?:followers|following)/i,
-          /followers?\s*(?:over|above|at least|minimum|min\.?|>|>=)\s*([\d,.]+)\s*([km])?/i
+          /(?:over|above|at least|minimum|min\.?)\s+(\d[\d,.]*)\s*([km])?\s*(?:followers|following)/i,
+          /(\d[\d,.]*)\s*([km])\+?\s*(?:followers|following)/i,
+          /followers?\s*(?:over|above|at least|minimum|min\.?|>|>=)\s*(\d[\d,.]*)\s*([km])?/i
         ];
 
         for (const pattern of minPatterns) {
@@ -1193,20 +1193,23 @@
     function parseFollowers(text) {
       const lower = normalize(String(text));
 
-      const labelled = lower.match(/(?:followers|following|audience size|follower count|reach|total followers)\s*[:=-]?\s*([\d,.]+)\s*([km])?/i);
-      if (labelled) return parseNumberWithSuffix(labelled[1], labelled[2]);
+      const patterns = [
+        /(?:followers|following|audience size|follower count|reach|total followers)\s*[:=-]?\s*(\d[\d,.]*)\s*([km])?/i,
+        /(\d[\d,.]*)\s*([km])?\s*(?:followers|following)/i,
+        /\b(\d[\d,.]*)\s*([km])\b/i
+      ];
 
-      const beforeLabel = lower.match(/([\d,.]+)\s*([km])?\s*(?:followers|following)/i);
-      if (beforeLabel) return parseNumberWithSuffix(beforeLabel[1], beforeLabel[2]);
-
-      const compact = lower.match(/\b([\d,.]+)\s*([km])\b/i);
-      if (compact) return parseNumberWithSuffix(compact[1], compact[2]);
+      for (const pattern of patterns) {
+        const match = lower.match(pattern);
+        const value = match ? parseNumberWithSuffix(match[1], match[2]) : null;
+        if (value) return value;
+      }
 
       return null;
     }
 
     function parseNumberWithSuffix(value, suffix) {
-      const cleaned = String(value).replace(/,/g, "");
+      const cleaned = String(value).replace(/[.,]+$/, "").replace(/,/g, "");
       let number = Number(cleaned);
       if (!Number.isFinite(number)) return null;
 
